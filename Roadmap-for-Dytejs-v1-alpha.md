@@ -2,11 +2,11 @@
 
 New methods has been added 
 
-``defineStore``,``connect``,``map(State|Actions|Getters|Mutations)``
+``defineStore``,``connect``,``map(State|Actions|Getters)``
 
 - ``getters`` options has been added
 
- Global ``Store.install(Dative)`` has been depreciated in favor of ``Store.prototype.install({ instance, Dative })``
+ Global ``Store.install(Dative)`` has been deprecated in favor of ``Store.prototype.install({ instance, Dative })``
 
 
 ##### Usage
@@ -43,3 +43,15 @@ export default defineStore({
  window.app = app;
  export default app;
 ```
+
+
+- ``plugins`` options has been deprecated in favor of ``use``
+```ts
+  export default defineStore({
+   ...,
+   use: [function(store){
+    // store is the store instance
+ }]
+  })
+```
+- ``mutations`` has been deprecated
